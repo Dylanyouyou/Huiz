@@ -3,348 +3,253 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vortex — Copytrade the Best Callers on Telegram</title>
-<meta name="description" content="Vortex is a Telegram bot for token calls and one-tap copytrading. Callers earn from profitable calls. Live on Solana, Ethereum, BNB Chain, Base and Robinhood Chain.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌀</text></svg>">
+<title>Vortex — The simplest way to copytrade calls on Telegram</title>
+<meta name="description" content="No missed calls, no copy-pasting, one tap. Vortex turns token calls into copytrades inside Telegram. Live on Solana, Ethereum, BNB Chain, Base and Robinhood Chain.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%2338bdf8'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23050607'>V</text></svg>">
 <style>
   :root{
-    --bg:#05060a;
-    --bg-soft:#0a0c14;
-    --card:#0e1120;
-    --card-2:#121529;
-    --border:rgba(255,255,255,.08);
-    --border-strong:rgba(255,255,255,.14);
-    --text:#eef1f9;
-    --muted:#8b93ab;
-    --accent:#22d3ee;
-    --accent-2:#818cf8;
-    --accent-3:#34d399;
-    --grad:linear-gradient(135deg,#22d3ee 0%,#818cf8 55%,#c084fc 100%);
-    --radius:18px;
-    font-size:16px;
+    --bg:#050607;
+    --bg-2:#0a0b0d;
+    --panel:#0e0f12;
+    --line:rgba(255,255,255,.07);
+    --line-2:rgba(255,255,255,.12);
+    --text:#f5f6f7;
+    --muted:#8a8f98;
+    --muted-2:#5f646d;
+    --accent:#38bdf8;
+    --green:#4ade80;
+    --red:#f87171;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
     background:var(--bg);
     color:var(--text);
-    line-height:1.6;
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
     overflow-x:hidden;
   }
-  ::selection{background:rgba(34,211,238,.3)}
   a{color:inherit;text-decoration:none}
-  img{max-width:100%}
-
-  /* ---------- backdrop glow ---------- */
-  .bg-glow{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-  .bg-glow::before{
-    content:"";position:absolute;top:-320px;left:50%;transform:translateX(-50%);
-    width:1100px;height:700px;border-radius:50%;
-    background:radial-gradient(closest-side,rgba(34,211,238,.16),rgba(129,140,248,.10) 55%,transparent 75%);
-    filter:blur(40px);
-  }
-  .bg-glow::after{
-    content:"";position:absolute;bottom:-400px;right:-250px;
-    width:900px;height:700px;border-radius:50%;
-    background:radial-gradient(closest-side,rgba(192,132,252,.10),transparent 70%);
-    filter:blur(60px);
-  }
-  .grid-lines{
-    position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
-                     linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
-    background-size:56px 56px;
-    mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,black 30%,transparent 75%);
-    -webkit-mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,black 30%,transparent 75%);
-  }
-
-  .container{width:min(1160px,92%);margin:0 auto}
+  ::selection{background:rgba(56,189,248,.25)}
+  .container{width:min(1080px,90%);margin:0 auto}
 
   /* ---------- nav ---------- */
   header{
-    position:sticky;top:0;z-index:50;
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    background:rgba(5,6,10,.72);
-    border-bottom:1px solid var(--border);
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    transition:background .25s,border-color .25s;
+    border-bottom:1px solid transparent;
   }
-  nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
-  .logo-mark{
-    width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
-    background:var(--grad);color:#04121a;font-size:1.05rem;font-weight:900;
-    box-shadow:0 0 24px rgba(34,211,238,.35);
-  }
-  .nav-links{display:flex;gap:2rem;font-size:.925rem;color:var(--muted)}
-  .nav-links a{transition:color .2s}
-  .nav-links a:hover{color:var(--text)}
+  header.scrolled{background:rgba(5,6,7,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:1.05rem;letter-spacing:-.02em}
+  .logo svg{display:block}
+  .nav-mid{display:flex;gap:1.8rem;font-size:.875rem;color:var(--muted)}
+  .nav-mid a{transition:color .15s}
+  .nav-mid a:hover{color:var(--text)}
   .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
-    padding:.72rem 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem;
-    cursor:pointer;border:1px solid transparent;transition:transform .15s,box-shadow .2s,background .2s;
-    white-space:nowrap;
+    display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+    border-radius:999px;font-weight:600;cursor:pointer;border:1px solid transparent;
+    transition:opacity .15s,background .15s,border-color .15s;white-space:nowrap;
   }
-  .btn-primary{
-    background:var(--grad);color:#04121a;
-    box-shadow:0 4px 28px rgba(34,211,238,.35);
-  }
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 36px rgba(34,211,238,.5)}
-  .btn-ghost{border-color:var(--border-strong);color:var(--text);background:rgba(255,255,255,.03)}
-  .btn-ghost:hover{background:rgba(255,255,255,.07);transform:translateY(-2px)}
-  .btn-sm{padding:.55rem 1.2rem;font-size:.875rem}
+  .btn-white{background:#fff;color:#000;padding:.6rem 1.3rem;font-size:.875rem}
+  .btn-white:hover{opacity:.85}
+  .btn-outline{border-color:var(--line-2);color:var(--text);padding:.6rem 1.3rem;font-size:.875rem;background:transparent}
+  .btn-outline:hover{border-color:rgba(255,255,255,.3)}
+  .btn-lg{padding:.85rem 1.9rem;font-size:.975rem}
 
   /* ---------- hero ---------- */
-  .hero{padding:6.5rem 0 4.5rem;display:grid;grid-template-columns:1.05fr .95fr;gap:4rem;align-items:center}
-  .pill{
+  .hero{padding:9.5rem 0 4rem;text-align:center;position:relative}
+  .hero::before{
+    content:"";position:absolute;top:-10%;left:50%;transform:translateX(-50%);
+    width:900px;height:600px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(56,189,248,.09),transparent 70%);
+  }
+  .tag{
     display:inline-flex;align-items:center;gap:.5rem;
-    padding:.38rem .95rem;border-radius:999px;font-size:.8rem;font-weight:600;
-    border:1px solid rgba(34,211,238,.35);color:var(--accent);
-    background:rgba(34,211,238,.07);margin-bottom:1.4rem;
+    font-size:.8rem;color:var(--muted);border:1px solid var(--line-2);
+    padding:.32rem .9rem;border-radius:999px;margin-bottom:2rem;
   }
-  .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--accent-3);box-shadow:0 0 10px var(--accent-3);animation:pulse 2s infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .tag b{color:var(--accent);font-weight:600}
   h1{
-    font-size:clamp(2.4rem,5.2vw,3.9rem);line-height:1.08;font-weight:800;letter-spacing:-.03em;
-    margin-bottom:1.3rem;
+    font-size:clamp(2.6rem,6.4vw,4.6rem);
+    font-weight:700;letter-spacing:-.045em;line-height:1.04;
+    max-width:17ch;margin:0 auto 1.4rem;
   }
-  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p.lead{font-size:1.13rem;color:var(--muted);max-width:34rem;margin-bottom:2.2rem}
-  .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.6rem}
-  .hero-note{font-size:.85rem;color:var(--muted)}
-  .hero-note code{color:var(--accent);background:rgba(34,211,238,.08);padding:.1rem .45rem;border-radius:6px;font-size:.85rem}
-
-  /* ---------- phone mock ---------- */
-  .phone-wrap{display:flex;justify-content:center;position:relative}
-  .phone{
-    width:340px;border-radius:34px;padding:.9rem;
-    background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
-    border:1px solid var(--border-strong);
-    box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(129,140,248,.12);
-    animation:float 7s ease-in-out infinite;
+  .sub{
+    font-size:clamp(1rem,1.6vw,1.2rem);color:var(--muted);
+    max-width:34rem;margin:0 auto 2.4rem;
   }
-  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-  .screen{background:#0b0e1a;border-radius:24px;overflow:hidden;border:1px solid var(--border)}
-  .tg-header{display:flex;align-items:center;gap:.7rem;padding:.85rem 1rem;background:#10152a;border-bottom:1px solid var(--border)}
-  .tg-avatar{width:34px;height:34px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:800;color:#04121a;font-size:.9rem}
-  .tg-title{font-size:.9rem;font-weight:700}
-  .tg-sub{font-size:.72rem;color:var(--accent-3)}
-  .chat{padding:1rem .9rem 1.1rem;display:flex;flex-direction:column;gap:.7rem;font-size:.8rem}
-  .msg{background:#141936;border:1px solid var(--border);border-radius:14px;padding:.75rem .85rem;max-width:95%}
-  .msg .from{font-weight:700;color:var(--accent);font-size:.74rem;margin-bottom:.25rem}
-  .msg .tok{font-weight:700}
-  .msg .meta{color:var(--muted);font-size:.72rem;margin-top:.3rem}
-  .gain{color:var(--accent-3);font-weight:700}
-  .copy-row{display:flex;gap:.45rem;margin-top:.6rem;flex-wrap:wrap}
-  .chip-btn{
-    font-size:.72rem;font-weight:700;padding:.4rem .7rem;border-radius:9px;
-    background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.4);color:var(--accent);
+  .hero-ctas{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+  .hero-hint{margin-top:1.1rem;font-size:.8rem;color:var(--muted-2)}
+
+  /* ---------- app window ---------- */
+  .window-wrap{padding:3.5rem 0 0;position:relative}
+  .window{
+    max-width:820px;margin:0 auto;border-radius:16px;overflow:hidden;
+    border:1px solid var(--line-2);background:var(--panel);
+    box-shadow:0 40px 120px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.02);
   }
-  .chip-btn.buy{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.4);color:var(--accent-3)}
-  .sysmsg{align-self:center;font-size:.7rem;color:var(--muted);background:rgba(255,255,255,.04);padding:.3rem .8rem;border-radius:999px;border:1px solid var(--border)}
-
-  /* ---------- chains strip ---------- */
-  .chains{padding:2.6rem 0 1rem;text-align:center}
-  .chains .label{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:1.4rem}
-  .chain-row{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
-  .chain{
-    display:inline-flex;align-items:center;gap:.6rem;padding:.7rem 1.35rem;border-radius:999px;
-    background:var(--card);border:1px solid var(--border);font-weight:600;font-size:.95rem;
-    transition:transform .2s,border-color .2s;
+  .win-bar{display:flex;align-items:center;gap:.5rem;padding:.7rem 1rem;border-bottom:1px solid var(--line);background:var(--bg-2)}
+  .dot{width:10px;height:10px;border-radius:50%;background:#2a2d33}
+  .win-title{margin-left:.6rem;font-size:.78rem;color:var(--muted)}
+  .chat{padding:1.3rem 1.2rem 1.5rem;display:flex;flex-direction:column;gap:.8rem;text-align:left}
+  .msg{
+    background:#15171b;border:1px solid var(--line);border-radius:12px;
+    padding:.85rem 1rem;max-width:520px;font-size:.86rem;
   }
-  .chain:hover{transform:translateY(-3px);border-color:var(--border-strong)}
-  .chain .ico{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;font-weight:800;color:#fff}
-
-  /* ---------- sections ---------- */
-  section{padding:5.5rem 0}
-  .sec-head{text-align:center;max-width:44rem;margin:0 auto 3.5rem}
-  .sec-head .kicker{color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.8rem}
-  h2{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:1rem}
-  .sec-head p{color:var(--muted);font-size:1.05rem}
-
-  /* how it works */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
-  .step{
-    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
-    padding:2rem 1.7rem;position:relative;overflow:hidden;transition:transform .2s,border-color .2s;
+  .msg .who{font-size:.74rem;font-weight:600;color:var(--accent);margin-bottom:.3rem}
+  .msg .body b{font-weight:600}
+  .msg .sub-line{color:var(--muted);font-size:.76rem;margin-top:.25rem}
+  .btn-row{display:flex;gap:.45rem;margin-top:.7rem;flex-wrap:wrap}
+  .tg-btn{
+    font-size:.74rem;font-weight:600;padding:.45rem .85rem;border-radius:8px;
+    background:rgba(255,255,255,.05);border:1px solid var(--line-2);color:var(--text);
   }
-  .step:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.35)}
-  .step .num{
-    font-size:.78rem;font-weight:800;color:var(--accent);
-    background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);
-    width:32px;height:32px;border-radius:10px;display:grid;place-items:center;margin-bottom:1.2rem;
+  .tg-btn.primary{background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.35);color:var(--accent)}
+  .up{color:var(--green);font-weight:600}
+  .sys{align-self:center;font-size:.72rem;color:var(--muted-2)}
+
+  /* ---------- marquee ---------- */
+  .marquee-section{padding:4.5rem 0 1rem;text-align:center}
+  .marquee-label{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin-bottom:1.8rem}
+  .marquee{overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent);mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent)}
+  .marquee-track{display:flex;gap:3.5rem;width:max-content;animation:scroll 26s linear infinite}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .chain{display:flex;align-items:center;gap:.6rem;font-size:1rem;font-weight:600;color:var(--muted);white-space:nowrap}
+  .chain svg{flex-shrink:0;opacity:.9}
+
+  /* ---------- big statements ---------- */
+  section{padding:6.5rem 0}
+  .statement{text-align:center;max-width:52rem;margin:0 auto}
+  .statement h2{
+    font-size:clamp(1.9rem,4vw,3rem);font-weight:700;letter-spacing:-.035em;line-height:1.12;
   }
-  .step h3{font-size:1.15rem;font-weight:700;margin-bottom:.6rem}
-  .step p{color:var(--muted);font-size:.95rem}
+  .statement h2 .dim{color:var(--muted-2)}
+  .statement p{color:var(--muted);margin-top:1.2rem;font-size:1.05rem;max-width:36rem;margin-left:auto;margin-right:auto}
 
-  /* features */
-  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
-  .feat{
-    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
-    padding:2rem 1.7rem;transition:transform .2s,border-color .2s,background .2s;
+  /* ---------- three cards ---------- */
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:4rem}
+  .trio-card{background:var(--bg-2);padding:2.6rem 2.2rem}
+  .trio-card h3{font-size:1.6rem;font-weight:700;letter-spacing:-.03em;margin-bottom:.7rem}
+  .trio-card h3 span{color:var(--accent)}
+  .trio-card p{color:var(--muted);font-size:.925rem}
+
+  /* ---------- feature rows ---------- */
+  .rows{display:flex;flex-direction:column;gap:1.2rem;margin-top:4rem}
+  .row{
+    display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;
+    border:1px solid var(--line);border-radius:16px;background:var(--bg-2);
+    padding:3rem;
   }
-  .feat:hover{transform:translateY(-4px);border-color:rgba(129,140,248,.4);background:var(--card-2)}
-  .feat .ico{
-    width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:1.3rem;
-    background:linear-gradient(135deg,rgba(34,211,238,.15),rgba(129,140,248,.15));
-    border:1px solid rgba(34,211,238,.25);margin-bottom:1.2rem;
+  .row .kicker{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:.9rem}
+  .row h3{font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:700;letter-spacing:-.03em;line-height:1.2;margin-bottom:.9rem}
+  .row p{color:var(--muted);font-size:.95rem;max-width:26rem}
+  .row .visual{
+    border:1px solid var(--line);border-radius:12px;background:var(--panel);
+    padding:1.4rem;font-size:.85rem;
   }
-  .feat h3{font-size:1.12rem;font-weight:700;margin-bottom:.55rem}
-  .feat p{color:var(--muted);font-size:.95rem}
+  .ledger{display:flex;flex-direction:column;gap:.65rem}
+  .ledger-row{display:flex;justify-content:space-between;align-items:center;padding:.7rem .9rem;border-radius:9px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+  .ledger-row .l{color:var(--muted);font-size:.8rem}
+  .ledger-row .r{font-weight:600;font-size:.85rem}
+  .mini-note{margin-top:.9rem;font-size:.74rem;color:var(--muted-2);text-align:center}
 
-  /* fees */
-  .fees-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;max-width:840px;margin:0 auto}
-  .fee-card{
-    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
-    padding:2.4rem 2rem;text-align:center;position:relative;overflow:hidden;
-    transition:transform .2s,border-color .2s;
+  /* ---------- fees ---------- */
+  .fees{max-width:680px;margin:4rem auto 0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .fee-line{
+    display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+    padding:1.7rem 2.2rem;background:var(--bg-2);
   }
-  .fee-card:hover{transform:translateY(-4px)}
-  .fee-card.hot{border-color:rgba(34,211,238,.45);box-shadow:0 0 50px rgba(34,211,238,.08)}
-  .fee-card .tier{font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
-  .fee-card .amount{font-size:3rem;font-weight:800;letter-spacing:-.03em;margin-bottom:.4rem}
-  .fee-card .amount span{font-size:1.1rem;color:var(--muted);font-weight:600}
-  .fee-card p{color:var(--muted);font-size:.95rem}
-  .fee-foot{text-align:center;color:var(--muted);font-size:.9rem;margin-top:2rem}
-  .fee-foot strong{color:var(--text)}
+  .fee-line + .fee-line{border-top:1px solid var(--line)}
+  .fee-line .cond{color:var(--muted);font-size:.95rem}
+  .fee-line .val{font-size:1.9rem;font-weight:700;letter-spacing:-.03em}
+  .fee-line .val small{font-size:.85rem;color:var(--muted);font-weight:500;margin-left:.35rem}
+  .fees-note{text-align:center;color:var(--muted-2);font-size:.82rem;margin-top:1.2rem}
 
-  /* callers band */
-  .earn-band{
-    background:linear-gradient(135deg,rgba(34,211,238,.08),rgba(129,140,248,.08),rgba(192,132,252,.07));
-    border:1px solid var(--border-strong);border-radius:24px;
-    padding:3.6rem 3rem;display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:center;
-  }
-  .earn-band h2{margin-bottom:1rem}
-  .earn-band p{color:var(--muted);margin-bottom:1.8rem;max-width:32rem}
-  .earn-points{display:flex;flex-direction:column;gap:1rem}
-  .earn-point{display:flex;gap:.9rem;align-items:flex-start;background:rgba(5,6,10,.5);border:1px solid var(--border);border-radius:14px;padding:1.05rem 1.2rem}
-  .earn-point .tick{color:var(--accent-3);font-weight:800;flex-shrink:0}
-  .earn-point div strong{display:block;font-size:.98rem;margin-bottom:.15rem}
-  .earn-point div span{color:var(--muted);font-size:.88rem}
+  /* ---------- final ---------- */
+  .final{text-align:center;padding:8rem 0 9rem}
+  .final h2{font-size:clamp(2.2rem,5.4vw,3.8rem);font-weight:700;letter-spacing:-.045em;line-height:1.05;margin-bottom:1.2rem}
+  .final p{color:var(--muted);margin-bottom:2.4rem;font-size:1.05rem}
 
-  /* faq */
-  .faq{max-width:760px;margin:0 auto}
-  details{
-    background:var(--card);border:1px solid var(--border);border-radius:14px;
-    padding:1.2rem 1.5rem;margin-bottom:.9rem;transition:border-color .2s;
-  }
-  details:hover{border-color:var(--border-strong)}
-  details[open]{border-color:rgba(34,211,238,.35)}
-  summary{cursor:pointer;font-weight:600;font-size:1rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";font-size:1.3rem;color:var(--accent);transition:transform .2s;flex-shrink:0}
-  details[open] summary::after{transform:rotate(45deg)}
-  details p{color:var(--muted);font-size:.95rem;padding-top:.8rem}
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:2.2rem 0}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:1.2rem;flex-wrap:wrap;font-size:.82rem;color:var(--muted-2)}
+  .foot a:hover{color:var(--text)}
+  .foot-links{display:flex;gap:1.6rem;color:var(--muted)}
 
-  /* final cta */
-  .final-cta{text-align:center;padding:6rem 0 7rem}
-  .final-cta h2{font-size:clamp(2rem,4.2vw,3.1rem)}
-  .final-cta p{color:var(--muted);max-width:34rem;margin:0 auto 2.4rem}
-
-  /* footer */
-  footer{border-top:1px solid var(--border);padding:2.6rem 0;background:var(--bg-soft)}
-  .foot{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
-  .foot .muted{color:var(--muted);font-size:.85rem}
-  .foot-links{display:flex;gap:1.6rem;font-size:.9rem;color:var(--muted)}
-  .foot-links a:hover{color:var(--text)}
-
-  /* reveal on scroll */
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.6,.2,1),transform .7s cubic-bezier(.2,.6,.2,1)}
   .reveal.in{opacity:1;transform:none}
 
-  /* ---------- responsive ---------- */
-  @media(max-width:960px){
-    .hero{grid-template-columns:1fr;gap:3rem;padding-top:4.5rem;text-align:center}
-    .hero p.lead{margin-inline:auto}
-    .hero-ctas{justify-content:center}
-    .steps,.feat-grid{grid-template-columns:1fr 1fr}
-    .earn-band{grid-template-columns:1fr;padding:2.6rem 1.8rem}
-  }
-  @media(max-width:640px){
-    .nav-links{display:none}
-    .steps,.feat-grid,.fees-wrap{grid-template-columns:1fr}
-    .phone{width:300px}
-    section{padding:4rem 0}
+  @media(max-width:860px){
+    .nav-mid{display:none}
+    .trio{grid-template-columns:1fr}
+    .row{grid-template-columns:1fr;padding:2rem;gap:2rem}
+    section{padding:4.5rem 0}
+    .hero{padding-top:8rem}
   }
 </style>
 </head>
 <body>
-<div class="bg-glow"></div>
-<div class="grid-lines"></div>
 
-<header>
+<header id="hdr">
   <div class="container">
     <nav>
-      <a class="logo" href="#top">
-        <span class="logo-mark">V</span> Vortex
+      <a class="logo" href="#">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="10" stroke="#38bdf8" stroke-width="2"/><path d="M7 7l4 8 4-8" stroke="#f5f6f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Vortex
       </a>
-      <div class="nav-links">
-        <a href="#how">How it works</a>
-        <a href="#features">Features</a>
+      <div class="nav-mid">
+        <a href="#copytrade">Copytrade</a>
+        <a href="#callers">Callers</a>
         <a href="#fees">Fees</a>
-        <a href="#callers">For callers</a>
-        <a href="#faq">FAQ</a>
       </div>
-      <a class="btn btn-primary btn-sm" href="https://t.me/v1ortexbot" target="_blank" rel="noopener">Launch App</a>
+      <a class="btn btn-white" href="https://t.me/v1ortexbot" target="_blank" rel="noopener">Start Trading</a>
     </nav>
   </div>
 </header>
 
-<main id="top">
+<main>
 
   <!-- HERO -->
-  <div class="container">
-    <div class="hero">
-      <div>
-        <span class="pill"><span class="dot"></span> Live on Telegram</span>
-        <h1>Copytrade the best <span class="grad-text">callers</span>, right inside Telegram</h1>
-        <p class="lead">
-          Vortex turns token calls into one-tap trades. Callers drop plays in your group,
-          you copytrade them instantly — and callers earn every time their calls print.
-        </p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="https://t.me/v1ortexbot" target="_blank" rel="noopener">🚀 Launch App</a>
-          <a class="btn btn-ghost" href="https://t.me/v1ortexbot?startgroup=true" target="_blank" rel="noopener">➕ Add to your group</a>
-        </div>
-        <div class="hero-note">Open <code>@v1ortexbot</code> on Telegram to get started in seconds.</div>
-      </div>
+  <div class="hero container">
+    <div class="tag">Live on <b>5 chains</b> · Telegram native</div>
+    <h1>No missed calls, no copy-pasting, one tap.</h1>
+    <p class="sub">The simplest way to copytrade calls on Telegram. Callers drop plays, you copy them instantly — and callers earn when their calls print.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-white btn-lg" href="https://t.me/v1ortexbot" target="_blank" rel="noopener">Start Trading</a>
+      <a class="btn btn-outline btn-lg" href="https://t.me/v1ortexbot?startgroup=true" target="_blank" rel="noopener">Add to group</a>
+    </div>
+    <div class="hero-hint">@v1ortexbot on Telegram</div>
+  </div>
 
-      <div class="phone-wrap">
-        <div class="phone">
-          <div class="screen">
-            <div class="tg-header">
-              <div class="tg-avatar">V</div>
-              <div>
-                <div class="tg-title">Alpha Callers 🔥</div>
-                <div class="tg-sub">Vortex active</div>
-              </div>
-            </div>
-            <div class="chat">
-              <div class="sysmsg">Vortex added to group</div>
-              <div class="msg">
-                <div class="from">@topcaller</div>
-                <div class="tok">$WIF — 7xNza…9dQm</div>
-                <div class="meta">Solana · MC $2.1M · LP locked</div>
-                <div class="copy-row">
-                  <span class="chip-btn buy">⚡ Copy 0.5 SOL</span>
-                  <span class="chip-btn buy">⚡ Copy 1 SOL</span>
-                  <span class="chip-btn">📊 Chart</span>
-                </div>
-              </div>
-              <div class="msg">
-                <div class="from">Vortex</div>
-                <div class="tok">Call update: $WIF <span class="gain">+184%</span> 📈</div>
-                <div class="meta">14 traders copied · caller rewarded 💰</div>
-              </div>
-              <div class="msg">
-                <div class="from">@topcaller</div>
-                <div class="tok">$PEPE — 0x6982…1933</div>
-                <div class="meta">Ethereum · MC $8.4M</div>
-                <div class="copy-row">
-                  <span class="chip-btn buy">⚡ Copy 0.1 ETH</span>
-                  <span class="chip-btn">🔔 Track</span>
-                </div>
-              </div>
-            </div>
+  <!-- APP WINDOW -->
+  <div class="window-wrap container reveal">
+    <div class="window">
+      <div class="win-bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="win-title">Alpha Calls — Telegram</span>
+      </div>
+      <div class="chat">
+        <div class="sys">Vortex joined the group</div>
+        <div class="msg">
+          <div class="who">@topcaller</div>
+          <div class="body"><b>$WIF</b> · 7xNza…9dQm</div>
+          <div class="sub-line">Solana · MC $2.1M · LP locked</div>
+          <div class="btn-row">
+            <span class="tg-btn primary">Copy 0.5 SOL</span>
+            <span class="tg-btn primary">Copy 1 SOL</span>
+            <span class="tg-btn">Chart</span>
+          </div>
+        </div>
+        <div class="msg">
+          <div class="who">Vortex</div>
+          <div class="body"><b>$WIF</b> call update — <span class="up">+184%</span></div>
+          <div class="sub-line">14 traders copied · caller rewarded</div>
+          <div class="btn-row">
+            <span class="tg-btn">Sell 50%</span>
+            <span class="tg-btn">Sell 100%</span>
           </div>
         </div>
       </div>
@@ -352,206 +257,133 @@
   </div>
 
   <!-- CHAINS -->
-  <div class="chains reveal">
-    <div class="container">
-      <div class="label">Trade across 5 chains</div>
-      <div class="chain-row">
-        <span class="chain"><span class="ico" style="background:linear-gradient(135deg,#9945FF,#14F195)">S</span> Solana</span>
-        <span class="chain"><span class="ico" style="background:#627eea">Ξ</span> Ethereum</span>
-        <span class="chain"><span class="ico" style="background:#f0b90b;color:#1a1a1a">B</span> BNB Chain</span>
-        <span class="chain"><span class="ico" style="background:#0052ff">B</span> Base</span>
-        <span class="chain"><span class="ico" style="background:#00c805;color:#052e0a">R</span> Robinhood Chain</span>
+  <div class="marquee-section">
+    <div class="marquee-label">One tap across every chain</div>
+    <div class="marquee">
+      <div class="marquee-track" id="track">
+        <span class="chain"><svg width="18" height="18" viewBox="0 0 18 18"><defs><linearGradient id="sol" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9945FF"/><stop offset="1" stop-color="#14F195"/></linearGradient></defs><path fill="url(#sol)" d="M3.6 12.5h9.9l-2 2H1.6zM3.6 3.5h9.9l-2 2H1.6zM14.4 8h-9.9l2 2h9.9z" transform="translate(1 0)"/></svg>Solana</span>
+        <span class="chain"><svg width="18" height="18" viewBox="0 0 18 18"><path fill="#627eea" d="M9 1l5 8.1-5 3-5-3z"/><path fill="#627eea" opacity=".7" d="M9 13.3l5-3L9 17l-5-6.7z"/></svg>Ethereum</span>
+        <span class="chain"><svg width="18" height="18" viewBox="0 0 18 18"><path fill="#f0b90b" d="M9 2l2.2 2.2L9 6.4 6.8 4.2zM4.2 6.8L6.4 9l-2.2 2.2L2 9zM13.8 6.8L16 9l-2.2 2.2L11.6 9zM9 11.6l2.2 2.2L9 16l-2.2-2.2zM9 7.5L10.5 9 9 10.5 7.5 9z"/></svg>BNB Chain</span>
+        <span class="chain"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#0052ff"/><path d="M9 3.4a5.6 5.6 0 100 11.2A5.6 5.6 0 0014.6 9H7.2v0h7.3A5.6 5.6 0 009 3.4z" fill="#fff"/></svg>Base</span>
+        <span class="chain"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#00c805"/><path d="M6 13c1-3.5 2.5-6 6-8-.5 4-2 6.5-4.5 8H6z" fill="#052e0a"/></svg>Robinhood Chain</span>
       </div>
     </div>
   </div>
 
-  <!-- HOW IT WORKS -->
-  <section id="how">
+  <!-- STATEMENT -->
+  <section>
     <div class="container">
-      <div class="sec-head reveal">
-        <div class="kicker">How it works</div>
-        <h2>From call to trade in seconds</h2>
-        <p>No terminals, no tab-switching, no copy-pasting contract addresses. Everything happens where the alpha already is — your Telegram groups.</p>
+      <div class="statement reveal">
+        <h2>The alpha is already in your groups. <span class="dim">Vortex makes it tradeable.</span></h2>
+        <p>Add Vortex to any Telegram group or forum. Every token call becomes a live, one-tap copytrade — no terminals, no switching apps, no pasting contract addresses.</p>
       </div>
-      <div class="steps">
-        <div class="step reveal">
-          <div class="num">01</div>
-          <h3>Add Vortex to your group</h3>
-          <p>Drop <strong>@v1ortexbot</strong> into any Telegram group or forum. Callers can start posting token calls immediately.</p>
+      <div class="trio reveal">
+        <div class="trio-card">
+          <h3>Call<span>.</span></h3>
+          <p>Callers post a token. Vortex enriches it with live market data and attaches copy buttons instantly.</p>
         </div>
-        <div class="step reveal">
-          <div class="num">02</div>
-          <h3>Callers post their plays</h3>
-          <p>A caller shares a token — Vortex instantly enriches it with live market data and attaches one-tap copy buttons.</p>
+        <div class="trio-card">
+          <h3>Copy<span>.</span></h3>
+          <p>Members copytrade the call in one tap with preset amounts. Entries execute in seconds, on the right chain.</p>
         </div>
-        <div class="step reveal">
-          <div class="num">03</div>
-          <h3>Copytrade with one tap</h3>
-          <p>Members copy the call straight from the message. Vortex executes the trade and tracks the position for everyone.</p>
+        <div class="trio-card">
+          <h3>Earn<span>.</span></h3>
+          <p>Callers earn a share of the fees from every copy of their call. Good calls become real income.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FEATURES -->
-  <section id="features">
+  <!-- FEATURE ROWS -->
+  <section id="copytrade" style="padding-top:0">
     <div class="container">
-      <div class="sec-head reveal">
-        <div class="kicker">Features</div>
-        <h2>Built for callers, traders, and communities</h2>
-        <p>Vortex aligns everyone's incentives — good calls get rewarded, and traders never miss an entry.</p>
-      </div>
-      <div class="feat-grid">
-        <div class="feat reveal">
-          <div class="ico">⚡</div>
-          <h3>One-tap copytrading</h3>
-          <p>Copy any call directly from the group message with preset amounts. No contract copy-pasting, no external apps.</p>
+      <div class="rows">
+        <div class="row reveal">
+          <div>
+            <div class="kicker">For traders</div>
+            <h3>Copy the call before the candle.</h3>
+            <p>Preset buy sizes, instant execution, and automatic position tracking. Sell from the same message you bought from. Set limits per call, per caller, or per day.</p>
+          </div>
+          <div class="visual">
+            <div class="ledger">
+              <div class="ledger-row"><span class="l">$WIF · copied @topcaller</span><span class="r up">+184%</span></div>
+              <div class="ledger-row"><span class="l">$PEPE · copied @degenz</span><span class="r up">+62%</span></div>
+              <div class="ledger-row"><span class="l">$MOG · copied @topcaller</span><span class="r" style="color:var(--red)">−14%</span></div>
+            </div>
+            <div class="mini-note">Positions tracked automatically across chains</div>
+          </div>
         </div>
-        <div class="feat reveal">
-          <div class="ico">💰</div>
-          <h3>Callers get paid</h3>
-          <p>Profitable calls earn real rewards. The more traders copy your call and win, the more you earn.</p>
-        </div>
-        <div class="feat reveal">
-          <div class="ico">🌐</div>
-          <h3>5 chains, one bot</h3>
-          <p>Solana, Ethereum, BNB Chain, Base and Robinhood Chain — call and copy tokens across all of them from one place.</p>
-        </div>
-        <div class="feat reveal">
-          <div class="ico">📊</div>
-          <h3>Live call tracking</h3>
-          <p>Every call gets tracked in real time — entry, current multiple, and peak performance posted right back to the group.</p>
-        </div>
-        <div class="feat reveal">
-          <div class="ico">🏆</div>
-          <h3>Caller leaderboards</h3>
-          <p>Transparent track records for every caller. See who actually prints before you copy their next play.</p>
-        </div>
-        <div class="feat reveal">
-          <div class="ico">🛡️</div>
-          <h3>Group-native security</h3>
-          <p>Trades execute from your own Vortex wallet. Set limits per call, per caller, or per day — you stay in control.</p>
+
+        <div class="row reveal" id="callers">
+          <div class="visual">
+            <div class="ledger">
+              <div class="ledger-row"><span class="l">Copies of your $WIF call</span><span class="r">14 trades</span></div>
+              <div class="ledger-row"><span class="l">Volume generated</span><span class="r">$8,420</span></div>
+              <div class="ledger-row"><span class="l">Your reward</span><span class="r up">paid out</span></div>
+            </div>
+            <div class="mini-note">Track record verified on-platform</div>
+          </div>
+          <div>
+            <div class="kicker">For callers</div>
+            <h3>Your calls print, you get paid.</h3>
+            <p>Every copytrade of your call routes a share of its fees back to you. Build a verified track record, grow your following, and turn calling into income.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- FEES -->
-  <section id="fees">
+  <section id="fees" style="padding-top:0">
     <div class="container">
-      <div class="sec-head reveal">
-        <div class="kicker">Pricing</div>
-        <h2>Simple, transparent fees</h2>
-        <p>One flat rule. No subscriptions, no hidden spread, no surprises.</p>
+      <div class="statement reveal">
+        <h2>One fee. <span class="dim">Nothing hidden.</span></h2>
       </div>
-      <div class="fees-wrap">
-        <div class="fee-card reveal">
-          <div class="tier">Trades under $50</div>
-          <div class="amount">$0.50 <span>flat</span></div>
-          <p>A fixed fifty-cent fee on any buy or sell under fifty dollars. Small trades stay cheap.</p>
+      <div class="fees reveal">
+        <div class="fee-line">
+          <span class="cond">Trades under $50</span>
+          <span class="val">$0.50<small>flat</small></span>
         </div>
-        <div class="fee-card hot reveal">
-          <div class="tier">Trades $50 and above</div>
-          <div class="amount">1% <span>per trade</span></div>
-          <p>Just one percent on buys and sells of fifty dollars or more. That's it.</p>
+        <div class="fee-line">
+          <span class="cond">Trades $50 and above</span>
+          <span class="val">1%<small>per trade</small></span>
         </div>
       </div>
-      <div class="fee-foot reveal">Fees apply on <strong>buys and sells</strong> · a share of every fee flows back to <strong>the caller</strong> whose call you copied.</div>
+      <div class="fees-note reveal">Applied on buys and sells. A share of every fee goes to the caller you copied.</div>
     </div>
   </section>
 
-  <!-- FOR CALLERS -->
-  <section id="callers">
-    <div class="container">
-      <div class="earn-band reveal">
-        <div>
-          <div class="kicker" style="color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.8rem">For callers</div>
-          <h2>Your calls print? <span class="grad-text">You get paid.</span></h2>
-          <p>
-            Stop calling for free. With Vortex in your group, every profitable call you make earns you
-            a cut of the copytrade volume it generates. Build your track record, grow your following, stack rewards.
-          </p>
-          <a class="btn btn-primary" href="https://t.me/v1ortexbot" target="_blank" rel="noopener">Start calling with Vortex</a>
-        </div>
-        <div class="earn-points">
-          <div class="earn-point">
-            <span class="tick">✓</span>
-            <div><strong>Earn on every copy</strong><span>Rewards scale with the volume your calls generate.</span></div>
-          </div>
-          <div class="earn-point">
-            <span class="tick">✓</span>
-            <div><strong>Verified track record</strong><span>Your call history is tracked on-platform — proof beats promises.</span></div>
-          </div>
-          <div class="earn-point">
-            <span class="tick">✓</span>
-            <div><strong>Works in any group</strong><span>Forums, alpha groups, communities — add the bot and go.</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq">
-    <div class="container">
-      <div class="sec-head reveal">
-        <div class="kicker">FAQ</div>
-        <h2>Questions, answered</h2>
-      </div>
-      <div class="faq reveal">
-        <details>
-          <summary>What is Vortex?</summary>
-          <p>Vortex is a Telegram bot that lets callers post token calls in groups and lets members copytrade those calls with one tap. Profitable callers earn rewards from the volume their calls generate.</p>
-        </details>
-        <details>
-          <summary>Which chains are supported?</summary>
-          <p>Vortex is live on Solana, Ethereum, BNB Chain, Base, and Robinhood Chain — with more networks on the way.</p>
-        </details>
-        <details>
-          <summary>What are the fees?</summary>
-          <p>Trades under $50 pay a flat $0.50 fee. Trades of $50 or more pay 1%. Fees apply on both buys and sells, and a share goes to the caller whose call was copied.</p>
-        </details>
-        <details>
-          <summary>How do callers earn money?</summary>
-          <p>When traders copy a caller's play, a portion of the trading fees from those copytrades is paid out to the caller. The better and more copied your calls, the more you earn.</p>
-        </details>
-        <details>
-          <summary>How do I add Vortex to my group?</summary>
-          <p>Open <a href="https://t.me/v1ortexbot" target="_blank" rel="noopener" style="color:var(--accent)">@v1ortexbot</a> on Telegram, hit "Add to group", and pick your community. Calls become copytradeable the moment the bot joins.</p>
-        </details>
-        <details>
-          <summary>Do I need to leave Telegram to trade?</summary>
-          <p>No. Everything — funding your wallet, copying calls, tracking positions, and selling — happens inside Telegram.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- FINAL CTA -->
-  <div class="final-cta container reveal">
-    <h2>Never miss a <span class="grad-text">call</span> again</h2>
-    <p>Join the groups already trading with Vortex. Launch the bot, fund your wallet, and copy your first call in under a minute.</p>
-    <a class="btn btn-primary" style="font-size:1.05rem;padding:.95rem 2.4rem" href="https://t.me/v1ortexbot" target="_blank" rel="noopener">🚀 Launch @v1ortexbot</a>
+  <!-- FINAL -->
+  <div class="final container reveal">
+    <h2>Trade the next call.</h2>
+    <p>Launch Vortex, fund your wallet, and copy your first call in under a minute.</p>
+    <a class="btn btn-white btn-lg" href="https://t.me/v1ortexbot" target="_blank" rel="noopener">Start Trading</a>
   </div>
 
 </main>
 
 <footer>
   <div class="container foot">
-    <a class="logo" href="#top"><span class="logo-mark">V</span> Vortex</a>
+    <span>© 2026 Vortex</span>
     <div class="foot-links">
       <a href="https://t.me/v1ortexbot" target="_blank" rel="noopener">Telegram</a>
       <a href="#fees">Fees</a>
-      <a href="#faq">FAQ</a>
     </div>
-    <div class="muted">© 2026 Vortex. Trading digital assets involves risk. Nothing here is financial advice.</div>
+    <span>Trading digital assets involves risk. Not financial advice.</span>
   </div>
 </footer>
 
 <script>
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-  },{threshold:.12});
+  const hdr=document.getElementById('hdr');
+  addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>10),{passive:true});
+
+  // duplicate marquee content for seamless loop
+  const track=document.getElementById('track');
+  track.innerHTML+=track.innerHTML;
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+  }),{threshold:.15});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 </body>
